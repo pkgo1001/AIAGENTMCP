@@ -1,14 +1,12 @@
 import { test, expect } from '@playwright/test';
-
-// Test for successful login on rahulshettyacademy.com
+import { LoginPage } from '../POM/LoginPage';
 
 test('Successful login on rahulshettyacademy.com', async ({ page }) => {
-  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
-  await page.fill('#username', 'rahulshettyacademy');
-  await page.fill('#password', 'learning');
-  await page.click('#signInBtn');
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login('rahulshettyacademy', 'learning');
   // Wait for navigation or success indicator
-  await page.waitForSelector(".btn.btn-info"); // Dashboard or logout button
+  await page.waitForSelector('.btn.btn-info'); // Dashboard or logout button
   // Assert that the user is logged in by checking for a known element
   await expect(page.locator('.btn.btn-info')).toBeVisible();
 });
